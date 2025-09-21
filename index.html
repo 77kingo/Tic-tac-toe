@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Mini Tic-Tac-Toe — Extras</title>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Mini Tic‑Tac‑Toe (Extras)</h1>
+    <p class="subtitle">Shareable links • Play vs Computer • Scoreboard • Confetti</p>
+  </header>
+
+  <section id="game-area">
+    <div id="board" class="board" role="grid" aria-label="Tic Tac Toe board"></div>
+
+    <div id="status" class="status" aria-live="polite">Loading…</div>
+
+    <div class="controls">
+      <button id="new-game">New Game</button>
+      <button id="copy-link">Copy Share Link</button>
+      <button id="flip-turn">Swap Sides</button>
+      <label class="toggle"><input id="sounds-checkbox" type="checkbox" checked> Sounds</label>
+      <label class="toggle"><input id="ai-checkbox" type="checkbox"> Play vs Computer (O)</label>
+      <button id="reset-score">Reset Score</button>
+    </div>
+
+    <div id="scoreboard" class="scoreboard" aria-live="polite">
+      <strong>Score</strong>
+      <div>X: <span id="score-x">0</span></div>
+      <div>O: <span id="score-o">0</span></div>
+      <div>Ties: <span id="score-tie">0</span></div>
+    </div>
+  </section>
+
+  <!-- SVG overlay used to draw winning line -->
+  <svg id="overlay" class="overlay" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
+
+  <!-- confetti canvas -->
+  <canvas id="confetti-canvas" class="confetti"></canvas>
+
+  <footer class="readme">
+    <p>Share the current URL (it updates automatically after each move). No server required.</p>
+  </footer>
+</main>
+
+<script src="js/app-extras.js"></script>
+</body>
+</html>

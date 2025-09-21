@@ -1,0 +1,44 @@
+/* styles.css - Extras version */
+:root{
+  --bg:#071122;
+  --panel:#0f1724;
+  --accent:#22d3ee;
+  --x-color:#ff7a45;
+  --o-color:#60a5fa;
+  --muted:#9fb0c8;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;background:linear-gradient(180deg,var(--bg),#030615);color:#e6eef8}
+.wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:18px;padding:28px}
+header{ text-align:center }
+h1{ margin:0;font-size:20px }
+.subtitle{ margin:6px 0 0;color:var(--muted);font-size:13px }
+
+#game-area{ display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:640px }
+.board{ display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 12px 40px rgba(2,6,23,0.7) }
+.cell{ width:120px;height:120px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));border-radius:10px;font-size:48px;cursor:pointer;user-select:none;transition:transform .12s ease, box-shadow .12s ease }
+.cell:active{ transform:scale(.97) }
+.cell:hover{ box-shadow:0 10px 30px rgba(0,0,0,0.5) }
+.cell.x{ color:var(--x-color) }
+.cell.o{ color:var(--o-color) }
+
+.status{ min-height:28px;color:var(--muted);font-weight:600 }
+
+.controls{ display:flex;gap:8px;flex-wrap:wrap;justify-content:center }
+.controls button{ padding:8px 12px;border-radius:8px;border:none;background:rgba(255,255,255,0.03);color:inherit;cursor:pointer }
+.controls button:hover{ transform:translateY(-3px) }
+.toggle{ display:flex;align-items:center;gap:6px;color:var(--muted);font-size:14px }
+
+.scoreboard{ margin-top:8px;background:rgba(255,255,255,0.02);padding:8px;border-radius:8px;color:var(--muted);display:flex;gap:12px;align-items:center }
+
+.overlay{ position:fixed; left:0; top:0; width:100vw; height:100vh; pointer-events:none; z-index:40 }
+
+.confetti{ position:fixed; left:0; top:0; width:100vw; height:100vh; pointer-events:none; z-index:60 }
+
+.win-cell{ animation:pop .5s ease forwards }
+@keyframes pop{ from{ transform:scale(1) } to{ transform:scale(1.18) rotate(6deg) } }
+
+@media (max-width:520px){
+  .cell{ width:84px;height:84px;font-size:36px }
+  .board{ gap:8px;padding:12px }
+}
